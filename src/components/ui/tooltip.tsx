@@ -21,10 +21,13 @@ const TooltipContent = React.forwardRef<
     className={cn(
       "z-50 overflow-hidden rounded-md border bg-popover/80 px-3 py-1.5 text-sm text-popover-foreground shadow-md",
       // Origin-aware scale from the trigger Radix points at.
-      "origin-[var(--radix-tooltip-content-transform-origin)]",
-      "duration-150 ease-out-strong",
-      "animate-in fade-in-0 zoom-in-[0.97] data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
-      "animate-out fade-out-0 zoom-out-[0.97] fill-mode-forwards",
+      "origin-[var(--radix-tooltip-content-transform-origin)] will-change-[transform,opacity]",
+      // Enter: Radix mounts the content only while it is open, so this always runs.
+      "animate-in fade-in-0 zoom-in-[0.97] duration-100 ease-out-strong",
+      "data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
+      // Exit: must be gated on state=closed. Left ungated it overrides the enter
+      // animation and the tooltip fades out the instant it opens.
+      "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.98] data-[state=closed]:duration-75",
       "motion-reduce:animate-none",
       className
     )}
