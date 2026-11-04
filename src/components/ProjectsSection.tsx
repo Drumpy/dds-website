@@ -11,6 +11,7 @@ import {
 
 import {
   AstroIcon,
+  BetterStackIcon,
   CloudflareIcon,
   DigitalOceanIcon,
   DockerIcon,
@@ -21,6 +22,7 @@ import {
   NestjsIcon,
   NextIcon,
   PartyKitIcon,
+  PostHogIcon,
   ReactIcon,
   ReduxIcon,
   RenderIcon,
@@ -68,7 +70,6 @@ const projects: Project[] = [
     image: "/images/bodasimple-2.webp",
     tech: [
       { name: "Next.js", href: "https://nextjs.org/", Icon: NextIcon },
-      { name: "React", href: "https://react.dev/", Icon: ReactIcon },
       {
         name: "NestJS",
         href: "https://nestjs.com/",
@@ -82,6 +83,12 @@ const projects: Project[] = [
       { name: "Supabase", href: "https://supabase.com/", Icon: SupabaseIcon },
       { name: "AWS", href: "https://aws.amazon.com/" },
       { name: "Render", href: "https://render.com/", Icon: RenderIcon },
+      {
+        name: "Better Stack",
+        href: "https://betterstack.com/",
+        Icon: BetterStackIcon,
+      },
+      { name: "PostHog", href: "https://posthog.com/", Icon: PostHogIcon },
     ],
   },
   {
@@ -101,16 +108,16 @@ const projects: Project[] = [
       },
       { name: "Vite", href: "https://vite.dev/", Icon: ViteIcon },
       {
-        name: "Cloudflare",
-        href: "https://workers.cloudflare.com/",
-        Icon: CloudflareIcon,
-      },
-      {
         name: "PartyKit",
         href: "https://github.com/partykit/partykit",
         Icon: PartyKitIcon,
       },
       { name: "Vercel", href: "https://vercel.com/", Icon: VercelIcon },
+      {
+        name: "Cloudflare",
+        href: "https://workers.cloudflare.com/",
+        Icon: CloudflareIcon,
+      },
       { name: "Docker", href: "https://www.docker.com/", Icon: DockerIcon },
     ],
   },
@@ -303,7 +310,7 @@ function ProjectsSection() {
         </h2>
       </div>
 
-      <TooltipProvider>
+      <TooltipProvider delayDuration={150}>
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}
