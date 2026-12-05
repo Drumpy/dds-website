@@ -2,7 +2,7 @@ import type { Locale } from "./locale";
 
 const en = {
   meta: {
-    title: "Diego Do Santos | Full-stack Developer",
+    role: "Full-stack Developer",
     description:
       "I build web products from Uruguay: BodaSimple.uy, a wedding organizer for couples, and Drumpy World, a 3D plaza for Twitch chats.",
   },
@@ -72,7 +72,7 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   meta: {
-    title: "Diego Do Santos | Desarrollador full-stack",
+    role: "Desarrollador full-stack",
     description:
       "Hago productos web desde Uruguay: BodaSimple.uy, un organizador de bodas para parejas, y Drumpy World, una plaza 3D para chats de Twitch.",
   },

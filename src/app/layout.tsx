@@ -1,10 +1,12 @@
 import localFont from "next/font/local";
+import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import "../assets/globals.css";
 
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, resolveLocale } from "@/i18n/locale";
+import { siteName, siteUrl, socialImageSize } from "@/lib/site";
 
 const hubot = localFont({
   src: "./Hubot-Sans.woff2",
@@ -39,24 +41,35 @@ async function requestLocale() {
   return resolveLocale(acceptLanguage);
 }
 
-export async function generateMetadata() {
-  const { meta } = getDictionary(await requestLocale());
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await requestLocale();
+  const { meta } = getDictionary(locale);
+  const title = `${siteName} | ${meta.role}`;
+  const image = {
+    url: `/og/${locale}`,
+    alt: title,
+    type: "image/png",
+    ...socialImageSize,
+  };
 
   return {
-    title: meta.title,
+    metadataBase: siteUrl,
+    title,
     description: meta.description,
     openGraph: {
       type: "website",
-      siteName: "Diego Do Santos",
-      title: meta.title,
+      siteName,
+      title,
       description: meta.description,
+      images: [image],
     },
     twitter: {
-      card: "summary",
-      title: meta.title,
+      card: "summary_large_image",
+      title,
       description: meta.description,
+      images: [image],
     },
-  } as const;
+  };
 }
 
 export const viewport = {
